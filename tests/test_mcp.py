@@ -72,6 +72,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(note["frontmatter"]["project"], [])
             start_date = note["frontmatter"]["start_date"]
             self.assertRegex(start_date, r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(note["frontmatter"]["end_date"], start_date)
             self.assertEqual(note["frontmatter"]["updated"], start_date)
             self.assertEqual(note["frontmatter"]["status"], "none")
             self.assertEqual(note["source_template"]["id"], template_id)

@@ -143,6 +143,7 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("project: []", frontmatter)
                 self.assertIn('assignees: ["jie.chen"]', frontmatter)
                 self.assertIn('start_date: "{{date}}"', frontmatter)
+                self.assertIn('end_date: "{{date}}"', frontmatter)
                 self.assertIn('updated: "{{date}}"', frontmatter)
                 self.assertIn("status: none", frontmatter)
 
@@ -156,7 +157,7 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
                 note = await self.service.read_note(path, include_template=True)
                 self.assertEqual(note["frontmatter"], {
                     "type": note_type, "project": [], "assignees": ["jie.chen"],
-                    "start_date": "2026-12-28", "end_date": None, "updated": "2026-12-28",
+                    "start_date": "2026-12-28", "end_date": "2026-12-28", "updated": "2026-12-28",
                     "severity": "", "status": "none", "source_template": template_id,
                     **extra_properties,
                 })

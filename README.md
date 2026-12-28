@@ -239,7 +239,7 @@ npx @modelcontextprotocol/inspector
 | `builtin:bug-report` | 问题、复现步骤、预期与实际表现、原因、修复和验证 |
 | `builtin:project-handover` | 项目交接范围、相关笔记、在办事项、发布回滚、权限和验收 |
 
-所有内置模板共有 `type`、`project`、`assignees`、`start_date`、`end_date`、`updated`、`severity` 和 `status`。`project` 和 `assignees` 分别保存项目和执行人列表，每项单独填写。`start_date` 和 `updated` 在创建时填当天日期。开始日期可按实际情况调整，`end_date` 填实际结束日期。`updated` 随笔记维护更新。`severity` 按处理优先级使用 `P0` 到 `P3`，未定级时留空。
+所有内置模板共有 `type`、`project`、`assignees`、`start_date`、`end_date`、`updated`、`severity` 和 `status`。`project` 和 `assignees` 分别保存项目和执行人列表，每项单独填写。`start_date`、`end_date` 和 `updated` 在创建时都填当天日期。开始和结束日期可按实际情况调整，完成情况以 `status` 和验收记录为准。`updated` 随笔记维护更新。`severity` 按处理优先级使用 `P0` 到 `P3`，未定级时留空。
 
 | `status` | 含义 |
 | --- | --- |

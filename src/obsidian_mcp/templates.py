@@ -11,7 +11,7 @@ type: 实施计划
 project: []
 assignees: ["jie.chen"]
 start_date: "{{date}}"
-end_date: null
+end_date: "{{date}}"
 updated: "{{date}}"
 severity: ""
 status: none
@@ -45,7 +45,7 @@ type: 代码探索
 project: []
 assignees: ["jie.chen"]
 start_date: "{{date}}"
-end_date: null
+end_date: "{{date}}"
 updated: "{{date}}"
 severity: ""
 status: none
@@ -71,7 +71,7 @@ type: Bug 报告
 project: []
 assignees: ["jie.chen"]
 start_date: "{{date}}"
-end_date: null
+end_date: "{{date}}"
 updated: "{{date}}"
 severity: ""
 status: none
@@ -97,7 +97,7 @@ type: 项目交接
 project: []
 assignees: ["jie.chen"]
 start_date: "{{date}}"
-end_date: null
+end_date: "{{date}}"
 updated: "{{date}}"
 severity: ""
 status: none
@@ -168,8 +168,8 @@ handover_to: ""
 
 _METADATA_INSTRUCTIONS = (
     "模板包含这些属性时，project 和 assignees 分别填写项目与执行人列表。"
-    "start_date 创建时默认当天，按实际开始日期调整；尚未开始时可清空。"
-    "end_date 记录实际结束日期，未结束时留空。"
+    "start_date 和 end_date 创建时默认当天，按实际开始和结束日期调整。"
+    "默认结束日期是初始值，完成情况以 status 和验收记录为准。"
     "维护笔记时同步更新 updated，并按实际进度更新 status。"
     "status 可用 none（待处理）、active（进行中）、onHold（等待或暂缓）、"
     "completed（已完成且已确认）、dropped（已取消）。"
