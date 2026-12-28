@@ -237,6 +237,7 @@ npx @modelcontextprotocol/inspector
 | `builtin:implementation-plan` | 需求、相关笔记、待确认决策、实施阶段、状态和结果 |
 | `builtin:codebase-exploration` | 探索目标、架构、关键流程、相关文件、风险和结论 |
 | `builtin:bug-report` | 问题、复现步骤、预期与实际表现、原因、修复和验证 |
+| `builtin:project-handover` | 项目交接范围、相关笔记、在办事项、发布回滚、权限和验收 |
 
 在 Inspector 中选择 `create_from_template`，填写：
 
@@ -250,6 +251,8 @@ npx @modelcontextprotocol/inspector
 ```
 
 该操作创建的是笔记骨架。内置模板正文从带序号的二级标题开始，标题由 Obsidian 文件名展示。连接 agent 后，可要求它读取笔记、完善计划，待用户审阅后实施并回写结果。
+
+项目交接可使用 `builtin:project-handover`。将本次移交的模块或职责填入 `requirements`，再让 agent 阅读现有资料并完善草稿。「相关笔记」使用 Vault 相对路径的 Obsidian 双链，只引用实际存在且相关的笔记。接手必需的资料若缺失，记录到「待确认事项」。
 
 自定义模板是 `Templates/` 中的 Markdown 笔记，`template_id` 使用其相对路径，例如 `Templates/我的计划.md`。支持 `{{title}}`、`{{requirements}}`、`{{date}}`、`{{source_template}}` 和 `variables` 中的自定义变量；缺少变量时会报错，不执行 Templater JavaScript。
 

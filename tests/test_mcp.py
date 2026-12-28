@@ -45,6 +45,38 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             resources = (await client.list_resources()).resources
             self.assertIn("obsidian-agent://workflow", {str(resource.uri) for resource in resources})
 
+    async def test_project_handover_can_be_discovered_created_and_read(self) -> None:
+        template_id = "builtin:project-handover"
+        path = "项目/视频轮巡交接.md"
+        async with Client(build_server(self.settings, self.service)) as client:
+            listed = await client.call_tool("list_templates", {"keyword": "handover"})
+            self.assertFalse(listed.is_error)
+            self.assertEqual([item["id"] for item in listed.structured_content["templates"]], [template_id])
+
+            template = await client.call_tool("read_template", {"template_id": template_id})
+            self.assertFalse(template.is_error)
+            self.assertIn("实际存在", template.structured_content["instructions"])
+
+            created = await client.call_tool("create_from_template", {
+                "path": path, "template_id": template_id,
+                "title": "视频轮巡交接", "requirements": "移交轮巡页面和发布流程",
+            })
+            self.assertFalse(created.is_error)
+            self.assertEqual(created.structured_content["instructions"], template.structured_content["instructions"])
+
+            result = await client.call_tool("read_note", {"path": path, "include_template": True})
+            self.assertFalse(result.is_error)
+            note = result.structured_content
+            self.assertEqual(note["frontmatter"]["source_template"], template_id)
+            self.assertEqual(note["frontmatter"]["type"], "项目交接")
+            self.assertEqual(note["frontmatter"]["status"], "none")
+            self.assertEqual(note["source_template"]["id"], template_id)
+            body = note["body"]
+            self.assertIn("移交轮巡页面和发布流程", body)
+            self.assertIn("## 2. 相关笔记", body)
+            self.assertIn("## 7. 交接验收", body)
+            self.assertNotIn("{{", body)
+
     async def test_diagram_workflow_reaches_instructions_resource_and_prompts(self) -> None:
         async with Client(build_server(self.settings, self.service)) as client:
             workflow = await client.read_resource("obsidian-agent://workflow")

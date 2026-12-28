@@ -162,7 +162,7 @@ def build_server(settings: Settings, service: NoteService | None = None) -> MCPS
 
     @tool(annotations=read)
     async def list_templates(keyword: str = "") -> dict[str, object]:
-        """列出自定义目录模板及内置实施计划、代码探索、Bug 报告模板。"""
+        """列出自定义目录模板及内置实施计划、代码探索、Bug 报告和项目交接模板。"""
         return await svc().list_templates(keyword)
 
     @tool(annotations=read)
@@ -250,11 +250,12 @@ def build_server(settings: Settings, service: NoteService | None = None) -> MCPS
 
     @server.prompt()
     def fill_out_template(path: str) -> str:
-        """完善需求笔记中的实施计划，结束时等待人工审阅。"""
+        """按来源模板完善笔记，提交用户审阅。"""
         path = note_path(path)
         return (f"请用 read_note(path={json.dumps(path, ensure_ascii=False)}, include_template=true) "
-                "读取任务和来源模板，按需读取相关笔记并调查代码。" + TEMPLATE_INSTRUCTIONS
-                + "\n" + DIAGRAM_INSTRUCTIONS)
+                "读取任务和来源模板，按返回的模板填充说明工作，完成后提交用户审阅。"
+                "如果笔记没有来源模板，按以下默认实施计划流程处理：\n"
+                + TEMPLATE_INSTRUCTIONS + "\n" + DIAGRAM_INSTRUCTIONS)
 
     @server.prompt()
     def implement_reviewed_plan(path: str) -> str:

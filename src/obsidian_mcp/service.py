@@ -14,7 +14,7 @@ from urllib.parse import quote
 from .client import ObsidianClient, object_json, revision_header
 from .errors import ConflictError, NotFoundError, ObsidianError
 from .paths import endpoint, note_path, vault_path
-from .templates import BUILTIN_TEMPLATES, TEMPLATE_INSTRUCTIONS, render_template
+from .templates import BUILTIN_TEMPLATES, HANDOVER_INSTRUCTIONS, TEMPLATE_INSTRUCTIONS, render_template
 
 
 def window(limit: int, offset: int) -> None:
@@ -204,8 +204,9 @@ class NoteService:
             key = template_id.removeprefix("builtin:")
             if key not in BUILTIN_TEMPLATES:
                 raise ObsidianError("内置模板不存在。")
+            instructions = HANDOVER_INSTRUCTIONS if key == "project-handover" else TEMPLATE_INSTRUCTIONS
             return {"id": template_id, "body": BUILTIN_TEMPLATES[key],
-                    "instructions": TEMPLATE_INSTRUCTIONS}
+                    "instructions": instructions}
         path = note_path(template_id)
         prefix = self.settings.template_folder.rstrip("/") + "/"
         if not path.startswith(prefix):
@@ -248,7 +249,7 @@ class NoteService:
         else:
             result = await self.create_note(path, body, status="none", source_template=template_id)
         result["template_linked"] = True
-        result["instructions"] = TEMPLATE_INSTRUCTIONS
+        result["instructions"] = template["instructions"]
         return result
 
     async def move_note(self, path: str, destination: str, revision: str) -> dict[str, object]:

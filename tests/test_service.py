@@ -143,7 +143,10 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_missing_custom_template_directory_still_lists_builtins(self) -> None:
         templates = (await self.service.list_templates())["templates"]
-        self.assertEqual(len(templates), 3)
+        self.assertEqual({item["id"] for item in templates}, {
+            "builtin:implementation-plan", "builtin:codebase-exploration",
+            "builtin:bug-report", "builtin:project-handover",
+        })
 
     async def test_move_no_overwrite_and_unicode_destination(self) -> None:
         revision = self.vault.revision("项目/需求.md")
