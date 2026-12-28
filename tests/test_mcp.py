@@ -69,6 +69,10 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             note = result.structured_content
             self.assertEqual(note["frontmatter"]["source_template"], template_id)
             self.assertEqual(note["frontmatter"]["type"], "项目交接")
+            self.assertEqual(note["frontmatter"]["project"], [])
+            start_date = note["frontmatter"]["start_date"]
+            self.assertRegex(start_date, r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(note["frontmatter"]["updated"], start_date)
             self.assertEqual(note["frontmatter"]["status"], "none")
             self.assertEqual(note["source_template"]["id"], template_id)
             body = note["body"]

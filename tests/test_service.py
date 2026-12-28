@@ -127,12 +127,41 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
             await service.list_notes()
 
     async def test_builtin_template_provenance_and_instructions(self) -> None:
-        result = await self.service.create_from_template("计划.md", "builtin:implementation-plan", "登录", "新增登录")
-        self.assertTrue(result["template_linked"])
-        note = await self.service.read_note("计划.md", include_template=True)
-        self.assertIn("source_template", note)
-        self.assertIn("新增登录", str(note["body"]))
-        self.assertIn("审阅", str(result["instructions"]))
+        for key, note_type, extra_properties in (
+            ("implementation-plan", "实施计划", {"scope": ""}),
+            ("codebase-exploration", "代码探索", {"scope": ""}),
+            ("bug-report", "Bug 报告", {"issue": ""}),
+            ("project-handover", "项目交接", {
+                "handover_scope": "", "handover_from": "", "handover_to": "",
+            }),
+        ):
+            with self.subTest(template=key):
+                template_id = f"builtin:{key}"
+                template = await self.service.template(template_id)
+                frontmatter = str(template["body"]).split("---\n", 2)[1].splitlines()
+                self.assertIn(f"type: {note_type}", frontmatter)
+                self.assertIn("project: []", frontmatter)
+                self.assertIn('assignees: ["jie.chen"]', frontmatter)
+                self.assertIn('start_date: "{{date}}"', frontmatter)
+                self.assertIn('updated: "{{date}}"', frontmatter)
+                self.assertIn("status: none", frontmatter)
+
+                path = f"{note_type}.md"
+                result = await self.service.create_from_template(
+                    path, template_id, "登录", "新增登录", variables={"date": "2026-12-28"},
+                )
+                self.assertTrue(result["template_linked"])
+                self.assertIn("审阅", str(result["instructions"]))
+
+                note = await self.service.read_note(path, include_template=True)
+                self.assertEqual(note["frontmatter"], {
+                    "type": note_type, "project": [], "assignees": ["jie.chen"],
+                    "start_date": "2026-12-28", "end_date": None, "updated": "2026-12-28",
+                    "severity": "", "status": "none", "source_template": template_id,
+                    **extra_properties,
+                })
+                self.assertEqual(note["source_template"], template)
+                self.assertIn("新增登录", str(note["body"]))
 
     async def test_custom_template_preserves_frontmatter_and_links_source(self) -> None:
         self.vault.files["Templates/自定义.md"] = '---\nowner: "张三"\n---\n\n# {{title}}\n{{requirements}}'.encode()

@@ -239,6 +239,20 @@ npx @modelcontextprotocol/inspector
 | `builtin:bug-report` | 问题、复现步骤、预期与实际表现、原因、修复和验证 |
 | `builtin:project-handover` | 项目交接范围、相关笔记、在办事项、发布回滚、权限和验收 |
 
+所有内置模板共有 `type`、`project`、`assignees`、`start_date`、`end_date`、`updated`、`severity` 和 `status`。`project` 和 `assignees` 分别保存项目和执行人列表，每项单独填写。`start_date` 和 `updated` 在创建时填当天日期。开始日期可按实际情况调整，`end_date` 填实际结束日期。`updated` 随笔记维护更新。`severity` 按处理优先级使用 `P0` 到 `P3`，未定级时留空。
+
+| `status` | 含义 |
+| --- | --- |
+| `none` | 待处理。新建草稿、待梳理或尚未开始。 |
+| `active` | 进行中。正在探索、实施、修复或交接。 |
+| `onHold` | 等待或暂缓。记录待审批、阻塞原因或恢复条件。 |
+| `completed` | 已完成。结果已验证或按该模板的验收方式确认。 |
+| `dropped` | 已取消。写明取消原因，便于后续追溯。 |
+
+实施计划和代码探索使用 `scope` 记录本篇范围，例如「2026-12-28｜视频轮巡分页」或「地图模块的取流链路」。Bug 报告使用 `issue` 记录工单号或链接。
+
+通过 MCP 创建笔记或用 Obsidian 的「插入模板」命令时，`"{{date}}"` 会替换为当天日期。直接粘贴到普通笔记时，需填写实际日期。将 `start_date`、`end_date` 和 `updated` 的属性类型设为「日期」，即可在 Obsidian 属性栏使用日历选择日期。
+
 在 Inspector 中选择 `create_from_template`，填写：
 
 ```json
